@@ -13,18 +13,16 @@ namespace OneButtonFruitNinja
 
         public Sprite GetSprite(FruitKind kind)
         {
-            string path = kind switch
-            {
-                FruitKind.Apple => "Sprites/apple",
-                FruitKind.Orange => "Sprites/orange",
-                FruitKind.Lemon => "Sprites/lemon",
-                FruitKind.Watermelon => "Sprites/watermelon",
-                FruitKind.Bomb => "Sprites/bomb",
-                _ => null
-            };
+            string path = GetSpritePath(kind);
 
             Sprite sprite = string.IsNullOrEmpty(path) ? null : LoadSprite(path);
             return sprite != null ? sprite : _fallbackCircle;
+        }
+
+        public bool HasCustomSprite(FruitKind kind)
+        {
+            string path = GetSpritePath(kind);
+            return !string.IsNullOrEmpty(path) && LoadSprite(path) != null;
         }
 
         public Sprite GetBackground()
@@ -40,6 +38,19 @@ namespace OneButtonFruitNinja
 
             Sprite[] sprites = Resources.LoadAll<Sprite>(path);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
+        }
+
+        private string GetSpritePath(FruitKind kind)
+        {
+            return kind switch
+            {
+                FruitKind.Apple => "Sprites/apple",
+                FruitKind.Orange => "Sprites/orange",
+                FruitKind.Lemon => "Sprites/lemon",
+                FruitKind.Watermelon => "Sprites/watermelon",
+                FruitKind.Bomb => "Sprites/bomb",
+                _ => null
+            };
         }
 
         public Color GetFallbackColor(FruitKind kind)

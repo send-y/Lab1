@@ -7,6 +7,7 @@ namespace OneButtonFruitNinja
     public class FruitSpawner
     {
         private const float BottomLimit = -6.2f;
+        private const float SpawnHalfWidth = 2.35f;
 
         private readonly List<FruitItem> _items = new();
         private readonly OneButtonFruitNinjaGame _game;
@@ -62,11 +63,11 @@ namespace OneButtonFruitNinja
         private void SpawnItem(FruitKind kind)
         {
             GameObject itemObject = new(kind.ToString());
-            itemObject.transform.position = new Vector3(Random.Range(-4.1f, 4.1f), BottomLimit, 0f);
+            itemObject.transform.position = new Vector3(Random.Range(-SpawnHalfWidth, SpawnHalfWidth), BottomLimit, 0f);
 
             SpriteRenderer renderer = itemObject.AddComponent<SpriteRenderer>();
             renderer.sprite = _assets.GetSprite(kind);
-            renderer.color = _assets.GetFallbackColor(kind);
+            renderer.color = _assets.HasCustomSprite(kind) ? Color.white : _assets.GetFallbackColor(kind);
             renderer.sortingOrder = kind == FruitKind.Bomb ? 4 : 3;
             itemObject.transform.localScale = Vector3.one * GetScaleForSprite(renderer.sprite, kind);
 

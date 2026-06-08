@@ -20,7 +20,7 @@ Mechanic in one sentence: the player holds one input and swipes across the scree
 2. The player slices fruit with a swipe.
 3. Each sliced fruit gives `+1` score.
 4. Missing fruit removes one life.
-5. Slicing a bomb ends the game.
+5. Slicing a bomb removes one life.
 6. The player can restart and try to beat the previous score.
 
 ## UI
@@ -47,6 +47,8 @@ Expected names:
 If a sprite is missing, the game uses a generated circle placeholder.
 
 Special rule: slicing `FruitWatermelon` gives `+1` life, up to 5 lives.
+
+The camera uses a fixed 9:16 portrait viewport. For the cleanest preview in Unity, set the Game view aspect to `9:16`.
 
 ## Repository
 
