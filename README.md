@@ -37,12 +37,12 @@ Put generated PNG files into `Assets/Resources/Sprites` and set Texture Type to 
 
 Expected names:
 
-- `FruitApple.png`
-- `FruitOrange.png`
-- `FruitLemon.png`
-- `FruitWatermelon.png`
-- `Bomb.png`
-- `Background.png`
+- `apple.png`
+- `orange.png`
+- `lemon.png`
+- `watermelon.png`
+- `bomb.png`
+- `background.png`
 
 If a sprite is missing, the game uses a generated circle placeholder.
 

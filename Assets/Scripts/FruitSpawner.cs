@@ -63,12 +63,12 @@ namespace OneButtonFruitNinja
         {
             GameObject itemObject = new(kind.ToString());
             itemObject.transform.position = new Vector3(Random.Range(-4.1f, 4.1f), BottomLimit, 0f);
-            itemObject.transform.localScale = Vector3.one * (kind == FruitKind.Bomb ? 0.62f : Random.Range(0.55f, 0.82f));
 
             SpriteRenderer renderer = itemObject.AddComponent<SpriteRenderer>();
             renderer.sprite = _assets.GetSprite(kind);
             renderer.color = _assets.GetFallbackColor(kind);
             renderer.sortingOrder = kind == FruitKind.Bomb ? 4 : 3;
+            itemObject.transform.localScale = Vector3.one * GetScaleForSprite(renderer.sprite, kind);
 
             CircleCollider2D collider = itemObject.AddComponent<CircleCollider2D>();
             collider.isTrigger = true;
@@ -81,6 +81,22 @@ namespace OneButtonFruitNinja
             FruitItem item = itemObject.AddComponent<FruitItem>();
             item.Initialize(kind, renderer, body);
             _items.Add(item);
+        }
+
+        private float GetScaleForSprite(Sprite sprite, FruitKind kind)
+        {
+            float targetSize = kind switch
+            {
+                FruitKind.Bomb => 0.9f,
+                FruitKind.Watermelon => 1.05f,
+                _ => Random.Range(0.75f, 0.95f)
+            };
+
+            if (sprite == null)
+                return targetSize;
+
+            float spriteSize = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
+            return spriteSize > 0f ? targetSize / spriteSize : targetSize;
         }
 
         private void CleanupMissedItems()

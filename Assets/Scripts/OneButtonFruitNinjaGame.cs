@@ -120,7 +120,13 @@ namespace OneButtonFruitNinja
             renderer.sprite = background;
             renderer.sortingOrder = -20;
             backgroundObject.transform.position = Vector3.zero;
-            backgroundObject.transform.localScale = new Vector3(10f, 10f, 1f);
+
+            float screenHeight = _camera.orthographicSize * 2f;
+            float screenWidth = screenHeight * _camera.aspect;
+            float scaleX = screenWidth / background.bounds.size.x;
+            float scaleY = screenHeight / background.bounds.size.y;
+            float scale = Mathf.Max(scaleX, scaleY);
+            backgroundObject.transform.localScale = new Vector3(scale, scale, 1f);
         }
 
         private void StartGame()
