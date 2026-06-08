@@ -6,7 +6,6 @@ namespace OneButtonFruitNinja
     public class OneButtonFruitNinjaGame : MonoBehaviour
     {
         private const int MaxLives = 5;
-        private const float TargetAspect = 9f / 16f;
 
         private Camera _camera;
         private FruitNinjaAssets _assets;
@@ -112,27 +111,7 @@ namespace OneButtonFruitNinja
             camera.orthographicSize = 5f;
             camera.backgroundColor = new Color(0.08f, 0.14f, 0.18f);
             camera.clearFlags = CameraClearFlags.SolidColor;
-            ConfigurePortraitViewport(camera);
             return camera;
-        }
-
-        private void ConfigurePortraitViewport(Camera camera)
-        {
-            float currentAspect = (float)Screen.width / Screen.height;
-            Rect rect = new(0f, 0f, 1f, 1f);
-
-            if (currentAspect > TargetAspect)
-            {
-                rect.width = TargetAspect / currentAspect;
-                rect.x = (1f - rect.width) * 0.5f;
-            }
-            else if (currentAspect < TargetAspect)
-            {
-                rect.height = currentAspect / TargetAspect;
-                rect.y = (1f - rect.height) * 0.5f;
-            }
-
-            camera.rect = rect;
         }
 
         private void SetupBackground()

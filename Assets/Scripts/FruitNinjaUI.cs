@@ -12,6 +12,7 @@ namespace OneButtonFruitNinja
         private Text _scoreText;
         private Text _livesText;
         private Text _finalScoreText;
+        private GameObject _hudPanel;
         private GameObject _mainMenuPanel;
         private GameObject _pausePanel;
         private GameObject _gameOverPanel;
@@ -58,6 +59,7 @@ namespace OneButtonFruitNinja
 
         public void ShowMainMenu()
         {
+            _hudPanel.SetActive(false);
             _mainMenuPanel.SetActive(true);
             _pausePanel.SetActive(false);
             _gameOverPanel.SetActive(false);
@@ -65,6 +67,7 @@ namespace OneButtonFruitNinja
 
         public void ShowGame()
         {
+            _hudPanel.SetActive(true);
             _mainMenuPanel.SetActive(false);
             _pausePanel.SetActive(false);
             _gameOverPanel.SetActive(false);
@@ -83,6 +86,9 @@ namespace OneButtonFruitNinja
         public void ShowGameOver(int score)
         {
             _finalScoreText.text = "Final Score: " + score;
+            _hudPanel.SetActive(false);
+            _mainMenuPanel.SetActive(false);
+            _pausePanel.SetActive(false);
             _gameOverPanel.SetActive(true);
         }
 
@@ -97,18 +103,20 @@ namespace OneButtonFruitNinja
 
         private void SetupHud(Action togglePause)
         {
-            _scoreText = CreateText("ScoreText", "Score: 0", new Vector2(20f, -20f), TextAnchor.UpperLeft, 28);
-            _livesText = CreateText("LivesText", "Lives: 3", new Vector2(20f, -58f), TextAnchor.UpperLeft, 28);
-            CreateButton("PauseButton", "Pause", new Vector2(-80f, -35f), new Vector2(130f, 45f), togglePause);
+            _hudPanel = CreateHudPanel();
+            _scoreText = CreateHudText("ScoreText", "Score: 0", new Vector2(18f, -10f), 24);
+            _livesText = CreateHudText("LivesText", "Lives: 3", new Vector2(18f, -42f), 24);
+            CreateButton("PauseButton", "Pause", new Vector2(-16f, -12f), new Vector2(118f, 42f), togglePause);
+            _hudPanel.SetActive(false);
         }
 
         private void SetupMainMenu(Action startGame, Action quitGame)
         {
-            _mainMenuPanel = CreatePanel("MainMenuPanel", new Color(0.05f, 0.08f, 0.1f, 0.88f));
-            CreatePanelText(_mainMenuPanel.transform, "Title", "ONE BUTTON FRUIT SLASH", new Vector2(0f, 120f), 38);
-            CreatePanelText(_mainMenuPanel.transform, "Subtitle", "One action: hold and swipe to slice fruit.", new Vector2(0f, 72f), 22);
-            CreatePanelButton(_mainMenuPanel.transform, "Start", "Start Game", new Vector2(0f, 10f), startGame);
-            CreatePanelButton(_mainMenuPanel.transform, "Quit", "Quit", new Vector2(0f, -55f), quitGame);
+            _mainMenuPanel = CreatePanel("MainMenuPanel", new Color(0.03f, 0.05f, 0.06f, 0.72f));
+            CreatePanelText(_mainMenuPanel.transform, "Title", "FRUIT SLASH", new Vector2(0f, 120f), 42);
+            CreatePanelText(_mainMenuPanel.transform, "Subtitle", "Hold and swipe to slice.", new Vector2(0f, 68f), 23);
+            CreatePanelButton(_mainMenuPanel.transform, "Start", "Start", new Vector2(0f, 5f), startGame);
+            CreatePanelButton(_mainMenuPanel.transform, "Quit", "Quit", new Vector2(0f, -58f), quitGame);
         }
 
         private void SetupPauseMenu(Action resume, Action restart, Action quitGame)
@@ -129,16 +137,32 @@ namespace OneButtonFruitNinja
             CreatePanelButton(_gameOverPanel.transform, "Quit", "Quit", new Vector2(0f, -95f), quitGame);
         }
 
-        private Text CreateText(string name, string text, Vector2 anchoredPosition, TextAnchor anchor, int size)
+        private GameObject CreateHudPanel()
+        {
+            GameObject panel = new("HudPanel");
+            panel.transform.SetParent(_canvas.transform, false);
+            Image image = panel.AddComponent<Image>();
+            image.color = new Color(0.02f, 0.03f, 0.035f, 0.65f);
+
+            RectTransform rect = panel.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(0f, 78f);
+            return panel;
+        }
+
+        private Text CreateHudText(string name, string text, Vector2 anchoredPosition, int size)
         {
             GameObject textObject = new(name);
-            textObject.transform.SetParent(_canvas.transform, false);
+            textObject.transform.SetParent(_hudPanel.transform, false);
             Text uiText = textObject.AddComponent<Text>();
             uiText.text = text;
             uiText.font = GetDefaultFont();
             uiText.fontSize = size;
             uiText.fontStyle = FontStyle.Bold;
-            uiText.alignment = anchor;
+            uiText.alignment = TextAnchor.UpperLeft;
             uiText.color = Color.white;
 
             RectTransform rect = textObject.GetComponent<RectTransform>();
@@ -188,7 +212,7 @@ namespace OneButtonFruitNinja
         private void CreateButton(string name, string text, Vector2 anchoredPosition, Vector2 size, Action action)
         {
             GameObject buttonObject = BuildButton(name, text);
-            buttonObject.transform.SetParent(_canvas.transform, false);
+            buttonObject.transform.SetParent(_hudPanel.transform, false);
             RectTransform rect = buttonObject.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(1f, 1f);
             rect.anchorMax = new Vector2(1f, 1f);

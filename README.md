@@ -48,7 +48,7 @@ If a sprite is missing, the game uses a generated circle placeholder.
 
 Special rule: slicing `FruitWatermelon` gives `+1` life, up to 5 lives.
 
-The camera uses a fixed 9:16 portrait viewport. For the cleanest preview in Unity, set the Game view aspect to `9:16`.
+The background scales to the current Game view. The game works in Free Aspect, but a portrait aspect still matches the generated background best.
 
 ## Repository
 
