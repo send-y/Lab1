@@ -31,6 +31,23 @@ Mechanic in one sentence: the player holds one input and swipes across the scree
 - Pause menu with resume, restart, and quit.
 - Game over panel with final score and restart.
 
+## Custom generated sprites
+
+Put generated PNG files into `Assets/Resources/Sprites` and set Texture Type to `Sprite (2D and UI)` in Unity.
+
+Expected names:
+
+- `FruitApple.png`
+- `FruitOrange.png`
+- `FruitLemon.png`
+- `FruitWatermelon.png`
+- `Bomb.png`
+- `Background.png`
+
+If a sprite is missing, the game uses a generated circle placeholder.
+
+Special rule: slicing `FruitWatermelon` gives `+1` life, up to 5 lives.
+
 ## Repository
 
 Branch: `GD-6-novikov-one-button-game`
